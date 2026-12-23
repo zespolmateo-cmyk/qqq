@@ -22,19 +22,18 @@ jobs:
         run: cmake --build build --config Release --parallel
 
       - name: Uruchom test DSP
-
-    continue-on-error: true
-    run: ctest --test-dir build -C Release --output-on-failure
+        continue-on-error: true
+        run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Przygotuj paczkę z plikami wtyczki
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $vst3 = Get-ChildItem -Path build -Recurse -Filter "Mateo Vocal Suite.vst3" | Select-Object -First 1
-          $exe  = Get-ChildItem -Path build -Recurse -Filter "Mateo Vocal Suite.exe" | Select-Object -First 1
+          $exe = Get-ChildItem -Path build -Recurse -Filter "Mateo Vocal Suite.exe" | Select-Object -First 1
           if (-not $vst3) { throw 'Brak zbudowanej wtyczki VST3' }
           if ($vst3) { Copy-Item -Recurse -Force $vst3.FullName dist/ }
-          if ($exe)  { Copy-Item -Force $exe.FullName dist/ }
+          if ($exe) { Copy-Item -Force $exe.FullName dist/ }
           Copy-Item -Force README_PL.md dist/
 
       - name: Wyślij artefakt do pobrania
