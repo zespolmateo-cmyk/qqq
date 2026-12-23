@@ -22,12 +22,12 @@ file(GLOB_RECURSE MATEO_SKIN CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.*"
 )
 
-if(MATEO_SKIN)
-    juce_add_binary_data(MateoVocalSuiteAssets SOURCES ${MATEO_SKIN})
-    set(MATEO_HAS_ASSETS TRUE)
+#if(MATEO_SKIN)
+    #juce_add_binary_data(MateoVocalSuiteAssets SOURCES ${MATEO_SKIN})
+    #set(MATEO_HAS_ASSETS TRUE)
 else()
-    message(WARNING "Brak plikow w Resources - pomijam MateoVocalSuiteAssets")
-    set(MATEO_HAS_ASSETS FALSE)
+    #message(WARNING "Brak plikow w Resources - pomijam MateoVocalSuiteAssets")
+    #set(MATEO_HAS_ASSETS FALSE)
 endif()
 
 juce_add_plugin(MateoVocalSuite
@@ -77,7 +77,6 @@ endif()
 
 target_link_libraries(MateoVocalSuite
     PRIVATE
-        MateoVocalSuiteAssets
         juce::juce_audio_utils
         juce::juce_audio_processors
         juce::juce_gui_basics
