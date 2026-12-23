@@ -6,7 +6,29 @@
 #endif
 #include <algorithm>
 #include <cmath>
+#include "PluginEditor.h"
+#if defined(__has_include)
+#if __has_include("BinaryData.h")
+#include "BinaryData.h"
+#endif
+#endif
+#include <algorithm>
+#include <cmath>
 
+#if !defined(BINARYDATA_H_INCLUDED) && !defined(JUCE_BINARYDATA_H)
+namespace BinaryData
+{
+    static const char* RobotoMedium_ttf = nullptr;
+    static const int RobotoMedium_ttfSize = 0;
+    static const char* RobotoBold_ttf = nullptr;
+    static const int RobotoBold_ttfSize = 0;
+    static const char* getNamedResource(const char*, int& size) { size = 0; return nullptr; }
+}
+using BinaryData::RobotoMedium_ttfSize;
+using BinaryData::RobotoBold_ttf;
+#endif
+
+using namespace juce;
 using namespace juce;
 namespace ID = mateo::params::ID;
 using mateo::params::pl;
