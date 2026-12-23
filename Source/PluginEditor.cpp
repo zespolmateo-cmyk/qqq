@@ -15,13 +15,14 @@ namespace BinaryData
     static const int RobotoMedium_ttfSize = 0;
     static const char* RobotoBold_ttf = nullptr;
     static const int RobotoBold_ttfSize = 0;
-    static const char* getNamedResource(const char*, int& size) { size = 0; return nullptr; }
+    static const char* RobotoRegular_ttf = nullptr;
+    static const int RobotoRegular_ttfSize = 0;
+static const char* getNamedResource(const char*, int& size) { size = 0; return nullptr; }
 }
 using BinaryData::RobotoMedium_ttfSize;
-using BinaryData::RobotoBold_ttf;
+using BinaryData::RobotoBold_ttfSize;
 #endif
 
-using namespace juce;
 using namespace juce;
 namespace ID = mateo::params::ID;
 using mateo::params::pl;
