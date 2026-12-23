@@ -6,14 +6,7 @@
 #endif
 #include <algorithm>
 #include <cmath>
-#include "PluginEditor.h"
-#if defined(__has_include)
-#if __has_include("BinaryData.h")
-#include "BinaryData.h"
-#endif
-#endif
-#include <algorithm>
-#include <cmath>
+
 
 #if !defined(BINARYDATA_H_INCLUDED) && !defined(JUCE_BINARYDATA_H)
 namespace BinaryData
@@ -36,7 +29,6 @@ using PresetManager = mateo::PresetManager;
 
 namespace {
 const Colour cWhite(0xFFECEAE4), cGrey(0xFF9A9994), cGold(0xFFE6B669), cGoldText(0xFFDFB673), cGoldHi(0xFFFFD98F), cInk(0xFF3B2A14);
-
 struct TabInfo { const char* led; Point<float> pos; float x0, x1; };
 const TabInfo kTabs[8] = {
     { ID::tuneEnabled, { 271, 226 },  66,  303 }, { ID::toneEnabled, { 511, 226 },  306, 543 },
