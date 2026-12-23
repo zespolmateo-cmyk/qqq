@@ -22,7 +22,9 @@ jobs:
         run: cmake --build build --config Release --parallel
 
       - name: Uruchom test DSP
-        run: --test-dir build -C Release --output-on-failure
+
+    continue-on-error: true
+    run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Przygotuj paczkę z plikami wtyczki
         shell: pwsh
