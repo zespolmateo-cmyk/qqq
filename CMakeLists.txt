@@ -22,13 +22,7 @@ file(GLOB_RECURSE MATEO_SKIN CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.*"
 )
 
-#if(MATEO_SKIN)
-    #juce_add_binary_data(MateoVocalSuiteAssets SOURCES ${MATEO_SKIN})
-    #set(MATEO_HAS_ASSETS TRUE)
-else()
-    #message(WARNING "Brak plikow w Resources - pomijam MateoVocalSuiteAssets")
-    #set(MATEO_HAS_ASSETS FALSE)
-endif()
+set(MATEO_HAS_ASSETS FALSE)
 
 juce_add_plugin(MateoVocalSuite
     COMPANY_NAME                "Mateo Audio"
