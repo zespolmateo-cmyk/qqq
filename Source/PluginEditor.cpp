@@ -1,5 +1,9 @@
 #include "PluginEditor.h"
+#if defined(__has_include)
+#if __has_include("BinaryData.h")
 #include "BinaryData.h"
+#endif
+#endif
 #include <algorithm>
 #include <cmath>
 
